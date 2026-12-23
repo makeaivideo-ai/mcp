@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "create_explainer_video",
-      "description": "Explainer video: Take one idea and make it land. We open on the question, explain the mechanism, and pay it off. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 810 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"explainer\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the trial is active, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
+      "description": "Explainer video: Take one idea and make it land. We open on the question, explain the mechanism, and pay it off. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 266 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"explainer\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url (the plan page) and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -50,7 +50,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "mode": {
             "type": "string",
@@ -59,7 +59,7 @@
               "stock-narrated",
               "ai-pictures"
             ],
-            "description": "Footage. \"cinematic\" (default): AI-generated scenes. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": AI still pictures with slow camera moves (Cinematic stills)."
+            "description": "Footage. \"cinematic\" (default): moving AI video. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": still pictures with slow camera moves, not animation. Use stock or pictures only when the user asks for them: if AI video costs more credits than they have, make it shorter or ask."
           },
           "language": {
             "type": "string",
@@ -89,12 +89,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Explainer video"
-      }
+        "title": "Explainer video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Explainer video"
     },
     {
       "name": "create_listicle_video",
-      "description": "List video: Numbered tips, ranked picks, or things people get wrong. Each item gets its own scene. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 810 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"listicle\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the trial is active, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
+      "description": "List video: Numbered tips, ranked picks, or things people get wrong. Each item gets its own scene. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 266 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"listicle\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url (the plan page) and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -147,7 +150,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "mode": {
             "type": "string",
@@ -156,7 +159,7 @@
               "stock-narrated",
               "ai-pictures"
             ],
-            "description": "Footage. \"cinematic\" (default): AI-generated scenes. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": AI still pictures with slow camera moves (Cinematic stills)."
+            "description": "Footage. \"cinematic\" (default): moving AI video. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": still pictures with slow camera moves, not animation. Use stock or pictures only when the user asks for them: if AI video costs more credits than they have, make it shorter or ask."
           },
           "language": {
             "type": "string",
@@ -186,12 +189,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "List video"
-      }
+        "title": "List video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "List video"
     },
     {
       "name": "create_story_video",
-      "description": "Story video: Open inside the moment, escalate, reveal. Built for history, mysteries and true events. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 810 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"story\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the trial is active, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
+      "description": "Story video: Open inside the moment, escalate, reveal. Built for history, mysteries and true events. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 266 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"story\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url (the plan page) and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -239,7 +245,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "mode": {
             "type": "string",
@@ -248,7 +254,7 @@
               "stock-narrated",
               "ai-pictures"
             ],
-            "description": "Footage. \"cinematic\" (default): AI-generated scenes. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": AI still pictures with slow camera moves (Cinematic stills)."
+            "description": "Footage. \"cinematic\" (default): moving AI video. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": still pictures with slow camera moves, not animation. Use stock or pictures only when the user asks for them: if AI video costs more credits than they have, make it shorter or ask."
           },
           "language": {
             "type": "string",
@@ -278,12 +284,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Story video"
-      }
+        "title": "Story video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Story video"
     },
     {
       "name": "create_ugc_video",
-      "description": "UGC-style ad: Reads like a real recommendation, not an advert. Cold open, honest caveat, soft close. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 30-second one is about 553 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"ugc\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the trial is active, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
+      "description": "UGC-style ad: Reads like a real recommendation, not an advert. Cold open, honest caveat, soft close. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 30-second one is about 184 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"ugc\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url (the plan page) and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -336,7 +345,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "mode": {
             "type": "string",
@@ -345,7 +354,7 @@
               "stock-narrated",
               "ai-pictures"
             ],
-            "description": "Footage. \"cinematic\" (default): AI-generated scenes. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": AI still pictures with slow camera moves (Cinematic stills)."
+            "description": "Footage. \"cinematic\" (default): moving AI video. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": still pictures with slow camera moves, not animation. Use stock or pictures only when the user asks for them: if AI video costs more credits than they have, make it shorter or ask."
           },
           "language": {
             "type": "string",
@@ -375,12 +384,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "UGC-style ad"
-      }
+        "title": "UGC-style ad",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "UGC-style ad"
     },
     {
       "name": "create_demo_video",
-      "description": "Product demo: Show the job getting done, step by step, and end on the result. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 810 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"demo\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the trial is active, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
+      "description": "Product demo: Show the job getting done, step by step, and end on the result. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 45-second one is about 266 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"demo\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url (the plan page) and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -433,7 +445,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "mode": {
             "type": "string",
@@ -442,7 +454,7 @@
               "stock-narrated",
               "ai-pictures"
             ],
-            "description": "Footage. \"cinematic\" (default): AI-generated scenes. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": AI still pictures with slow camera moves (Cinematic stills)."
+            "description": "Footage. \"cinematic\" (default): moving AI video. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": still pictures with slow camera moves, not animation. Use stock or pictures only when the user asks for them: if AI video costs more credits than they have, make it shorter or ask."
           },
           "language": {
             "type": "string",
@@ -472,12 +484,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Product demo"
-      }
+        "title": "Product demo",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Product demo"
     },
     {
       "name": "create_article_video",
-      "description": "Article to video: Paste a blog post, newsletter or any writing. We select the spine and turn it into a short. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 60-second one is about 1,066 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"article\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the trial is active, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
+      "description": "Article to video: Paste a blog post, newsletter or any writing. We select the spine and turn it into a short. Paid from your credit balance. Footage: AI-generated scenes by default (mode cinematic, as on the web); a 60-second one is about 347 credits; mode \"stock-narrated\" (stock footage) costs less. Call estimate_video_cost with tool \"article\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url (the plan page) and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -525,7 +540,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "mode": {
             "type": "string",
@@ -534,7 +549,7 @@
               "stock-narrated",
               "ai-pictures"
             ],
-            "description": "Footage. \"cinematic\" (default): AI-generated scenes. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": AI still pictures with slow camera moves (Cinematic stills)."
+            "description": "Footage. \"cinematic\" (default): moving AI video. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": still pictures with slow camera moves, not animation. Use stock or pictures only when the user asks for them: if AI video costs more credits than they have, make it shorter or ask."
           },
           "language": {
             "type": "string",
@@ -564,12 +579,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Article to video"
-      }
+        "title": "Article to video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Article to video"
     },
     {
       "name": "create_spokesperson_video",
-      "description": "Spokesperson video: One presenter, straight to camera, for announcements and messages from you. Paid from your credit balance: a 30-second one is about 574 credits. Call estimate_video_cost with tool \"spokesperson\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the trial is active, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
+      "description": "Spokesperson video: One presenter, straight to camera, for announcements and messages from you. Paid from your credit balance: a 30-second one is about 250 credits. Call estimate_video_cost with tool \"spokesperson\" first: it prices every length, footage and quality against the balance. Returns a video id immediately (started: true); the script and render take minutes: call wait_for_video with the id until done is true. For a plain topic, make_video is the one-call path. If the balance does not cover it, or the price is above max_credits, nothing is created or charged and the result has started: false and held { reason, credits, balance, options[], next_call }: show the user the options and make next_call (or the option they pick). With no plan yet (reason trial_required or plan_required) the result has start_trial_url (the plan page) and say_to_user, and usually video_id with status waiting_for_plan: the video is saved and starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, so say say_to_user, give the link and follow it with wait_for_video instead of calling again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -581,11 +599,11 @@
           "cta": {
             "type": "string",
             "description": "Closing line (optional)",
-            "maxLength": 80
+            "maxLength": 200
           },
           "duration_seconds": {
             "type": "number",
-            "description": "Target length in seconds. Options: 15, 20, 30, 45, 60."
+            "description": "Target length in seconds. Options: 10, 15, 20, 30, 45, 60."
           },
           "aspect_ratio": {
             "type": "string",
@@ -622,7 +640,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "language": {
             "type": "string",
@@ -652,12 +670,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Spokesperson video"
-      }
+        "title": "Spokesperson video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Spokesperson video"
     },
     {
       "name": "make_video",
-      "description": "The quickest way to make a video: one call from the user's request to a video that is being made. It is written the way the web app's Create box reads it: Prompt to video for an idea, a skit, an ad, a story, a scene or a finished script (or the Explainer, Tips and lists, Story, UGC ad, Product demo or Article tool when the request names one). AI-generated scenes, Best quality and voiceover by default; captions only when asked. Paid from the credit balance: a 30-second Prompt to video is about 553 credits (estimate_video_cost with kind \"prompt-to-video\" prices any length). It prices the video first (free) and starts it when the balance covers it. Without length_seconds it uses the length the request states, else the longest the balance covers up to 30 seconds (a named tool: up to its own default). Returns video_id with started: true and written_as (the tool that wrote it); then call wait_for_video with it until done is true. started: false means nothing was charged: reason and held say why. With reason trial_required or plan_required the account has no plan yet: give the user start_trial_url (the plan page) and say say_to_user word for word, e.g. \"Open this link to start your free 7-day trial (card required, $0 today). Your video will start automatically once it's active.\" When the result has video_id and status waiting_for_plan, the video is saved: do not call make_video again. It starts by itself once the trial is active, and wait_for_video with that video_id follows it. reason needs_file: the request needs the user's photo or video (next_step names the tools). For a template's look pass template_id (list_templates). For your own script use create_video_from_script; for a photo or a video of the user, image_to_video, talking_avatar or character_swap.",
+      "description": "The quickest way to make a video: one call from the user's request to a video that is being made. It is written the way the web app's Create box reads it: Prompt to video for an idea, a skit, an ad, a story, a scene or a finished script (or the Explainer, Tips and lists, Story, UGC ad, Product demo or Article tool when the request names one). Moving AI video and voiceover by default; captions only when asked. Paid from the credit balance: a 30-second Prompt to video is about 184 credits (estimate_video_cost with kind \"prompt-to-video\" prices any length). It prices the video first (free) and starts it when the balance covers it. Without length_seconds it uses the length the request states, else the longest the balance covers up to 30 seconds (a named tool: up to its own default). Returns video_id with started: true and written_as (the tool that wrote it); then call wait_for_video with it until done is true. started: false means nothing was charged: reason and held say why. With reason trial_required or plan_required the account has no plan yet: give the user start_trial_url (the plan page) and say say_to_user word for word. The 7-day free trial (a card is needed, $0 today) includes 200 credits to make short videos (here too: estimate_video_cost shows the credits each video needs), 3 AI scripts, a storyboard and 1 AI character. When the result has video_id and status waiting_for_plan, the video is saved: do not call make_video again. It starts by itself once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts, and wait_for_video with that video_id follows it. reason needs_file: the request needs the user's photo or video (next_step names the tools). For a template's look pass template_id (list_templates). For your own script use create_video_from_script; for a photo or a video of the user, image_to_video, talking_avatar or character_swap.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -681,7 +702,7 @@
               "stock-narrated",
               "ai-pictures"
             ],
-            "description": "Optional footage. \"cinematic\" (default): AI-generated scenes. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": AI still pictures with slow camera moves."
+            "description": "Optional footage. \"cinematic\" (default): moving AI video. \"stock-narrated\": stock footage, cheaper. \"ai-pictures\": still pictures with slow camera moves, not animation. Use stock or pictures only when the user asks for them: if AI video costs more credits than they have, make it shorter or ask."
           },
           "template_id": {
             "type": "string",
@@ -693,7 +714,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "aspect": {
             "type": "string",
@@ -728,12 +749,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Make a video"
-      }
+        "title": "Make a video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Make a video"
     },
     {
       "name": "wait_for_video",
-      "description": "Free. Wait for a video on the server, up to about 50 seconds per call, and return its progress: status, stage (waiting_for_plan, scripting, waiting_for_slot, making_scenes, rendering, finishing_file, remaking_scene, re_voicing, updating_file, ready, failed, draft), progress_note and scenes_done of scenes_total. Also use it after regenerate_scene, edit_scene_narration, edit_scene_visual, regenerate_voice or export_video: it waits until the change is in the file. done: true means nothing more will happen without a call (ready, failed, or a draft that needs generate_video); otherwise call it again with the same video_id. waiting_for_plan: the account has no plan yet; give the user start_trial_url and say_to_user, and the video starts by itself once the trial is active. Once ready it gives web_url (the user's page, lasting) and download_url (15 minutes).",
+      "description": "Free. Wait for a video on the server, up to about 50 seconds per call, and return its progress: status, stage (waiting_for_plan, scripting, waiting_for_slot, making_scenes, rendering, finishing_file, remaking_scene, re_voicing, updating_file, ready, failed, draft), progress_note and scenes_done of scenes_total. Also use it after regenerate_scene, edit_scene_narration, edit_scene_visual, regenerate_voice or export_video: it waits until the change is in the file. done: true means nothing more will happen without a call (ready, failed, or a draft that needs generate_video); otherwise call it again with the same video_id. waiting_for_plan: the account has no plan yet; give the user start_trial_url and say_to_user, and the video starts by itself once the plan starts (the 7-day free trial has no credits, so starting the trial alone does not start it). Once ready it gives web_url (the user's page, lasting) and download_url (15 minutes).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -756,12 +780,16 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Wait for video"
-      }
+        "title": "Wait for video",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Wait for video"
     },
     {
       "name": "estimate_video_cost",
-      "description": "Free. Quote a video in credits before creating it, e.g. a 15-second AI video is about 297 credits. Send exactly one of: tool (a create_* tool id), script (for create_video_from_script), or kind (for make_video \"prompt-to-video\", image_to_video \"image-to-video\", talking_avatar \"talking-avatar\", character_swap \"character-swap\", with text and duration_seconds as below). Returns the price as asked, the balance, and options[]: every mode, quality and length the call could use, each with credits and affordable (true when the balance covers it). Pick an affordable option and pass its mode and quality to the create call. For a script it also says whether the narration fits the length (length.fits) and, if not, the price of every line at the length it needs and of the opening word for word. Never drop the user's lines to save credits without asking them: show the options.",
+      "description": "Free. Quote a video in credits before creating it, e.g. a 15-second AI video is about 113 credits. Send exactly one of: tool (a create_* tool id), script (for create_video_from_script), or kind (for make_video \"prompt-to-video\", image_to_video \"image-to-video\", talking_avatar \"talking-avatar\", character_swap \"character-swap\", with text and duration_seconds as below). Returns the price as asked, the balance, and options[]: every mode, quality and length the call could use, each with credits and affordable (true when the balance covers it). Pick an affordable option and pass its mode and quality to the create call. For a script it also says whether the narration fits the length (length.fits) and, if not, the price of every line at the length it needs and of the opening word for word. Never drop the user's lines to save credits without asking them: show the options.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -828,7 +856,15 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
+          },
+          "product_image_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "description": "With tool: the product_image_keys you would send to the create_* call. Product photos can change the price, so send them here too."
           }
         },
         "examples": [
@@ -849,8 +885,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Estimate cost"
-      }
+        "title": "Estimate cost",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Estimate cost"
     },
     {
       "name": "get_video_status",
@@ -877,8 +917,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Video status"
-      }
+        "title": "Video status",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Video status"
     },
     {
       "name": "list_my_videos",
@@ -922,8 +966,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "List videos"
-      }
+        "title": "List videos",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "List videos"
     },
     {
       "name": "whoami",
@@ -934,24 +982,32 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Who am I"
-      }
+        "title": "Who am I",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Who am I"
     },
     {
       "name": "get_credits",
-      "description": "Free. The organization's credit balance: remaining, allowance, bonus and used (including in-flight reservations). resets_at is when the plan credits refill (ISO time; null when nothing refills: no plan, a scheduled cancel, past due) and refill_credits how many come back. top_up_url is a link the USER opens in a browser to add credits or start their plan now. balance_usd is an extra dollar twin at 50 credits = $1.",
+      "description": "Free. The organization's credit balance: remaining, allowance, bonus and used (including in-flight reservations). say_to_user is the balance in words to tell the user (with the trial's end and the upgrade link), and upgrade the offer the web app shows this account (label, url, offer). resets_at is when the plan credits refill (ISO time; null when nothing refills: no plan, a scheduled cancel, past due) and refill_credits how many come back. top_up_url is a link the USER opens in a browser to add credits or start their plan now; with no plan (no_plan: true) it is the plan page, because extra credits are only for accounts that have a plan. balance_usd is an extra dollar twin at 50 credits = $1.",
       "inputSchema": {
         "type": "object",
         "properties": {}
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Credits"
-      }
+        "title": "Credits",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Credits"
     },
     {
       "name": "get_top_up_link",
-      "description": "Free, charges nothing. A link the USER opens in a browser to add credits (they sign in if asked and pay on Stripe's page; you cannot pay). Pass credits (e.g. the shortfall from a refused create) or amount_usd ($5-$500) to open checkout for that amount; with neither it opens the Get more credits popup, where a trialist can also start their plan now. Share the url with the user, then call get_credits to see the new balance once they have paid.",
+      "description": "Free, charges nothing. A link the USER opens in a browser to add credits (they sign in if asked and pay on Stripe's page; you cannot pay). Pass credits (e.g. the shortfall from a refused create) or amount_usd ($5-$500) to open checkout for that amount; with neither it opens the Get more credits popup, where a trialist can also start their plan now. Share the url with the user, then call get_credits to see the new balance once they have paid. An account with no plan cannot add credits: the result then has no_plan: true, top_up_available: false and url, the plan page, with say_to_user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -967,8 +1023,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Top-up link"
-      }
+        "title": "Top-up link",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Top-up link"
     },
     {
       "name": "get_download_url",
@@ -987,8 +1047,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Download URL"
-      }
+        "title": "Download URL",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Download URL"
     },
     {
       "name": "cancel_video",
@@ -1007,8 +1071,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Cancel video"
-      }
+        "title": "Cancel video",
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Cancel video"
     },
     {
       "name": "list_voices",
@@ -1032,8 +1099,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Voices"
-      }
+        "title": "Voices",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Voices"
     },
     {
       "name": "list_characters",
@@ -1044,8 +1115,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Characters"
-      }
+        "title": "Characters",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Characters"
     },
     {
       "name": "list_templates",
@@ -1056,8 +1131,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Templates"
-      }
+        "title": "Templates",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Templates"
     },
     {
       "name": "write_script",
@@ -1112,12 +1191,15 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "title": "Write script"
-      }
+        "title": "Write script",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Write script"
     },
     {
       "name": "create_video_from_script",
-      "description": "Render a video from a script you already have (from write_script, structure_text, or your own). Costs credits. Price it first with estimate_video_cost { script, mode, quality }. Read `started` in the result. started: true = it is rendering: call wait_for_video with the video_id until done is true. started: false = it is not rendering, and held says why: held.reason, held.credits (the price), held.balance, held.changes, held.options[] (each priced, with affordable and the exact next_call) and held.next_call. Nothing renders until you make a call: show the user the options when a choice changes their video (fewer lines, other length, other quality), then make next_call or the option they pick. We never cut or rewrite the user's lines. Reason codes: draft_requested: Saved as a draft (start_generation was false, or it was saved in the web editor). A draft never renders by itself: call generate_video with its video_id to start it. insufficient_credits: The balance does not cover this video. Nothing was created and nothing was charged. Pick an option the balance covers, or top up. price_over_limit: The price is above the max_credits you sent. Nothing was created. Confirm by sending the same call with max_credits at or above the price, or pick a cheaper option. script_over_length: The narration takes longer to read than the length allows, even read faster. Nothing was created and no line was cut. Pick all of it at a longer length, the opening word for word, or allow_faster_read: true. over_length_cap: The script is longer than this mode can make in one video. Nothing was created. Pick the opening word for word, or a mode with a longer limit. plan_mode: The account's plan does not include this mode. Nothing was created. Pick a mode the plan includes. trial_required: The account has no plan or trial yet, so it cannot make videos. Nothing was charged. Give the user held.start_trial_url and say held.say_to_user. With held.pending_video_id the video is saved and starts by itself once the trial is active: follow it with wait_for_video, do not make the call again. Without it, make the same call again after they confirm the trial has started. plan_required: The account has no active plan, so it cannot make videos. Nothing was charged. Give the user held.start_trial_url to choose a plan and say held.say_to_user. With held.pending_video_id the video is saved and starts by itself once the plan is active: follow it with wait_for_video. Without it, make the same call again after they confirm.",
+      "description": "Render a video from a script you already have (from write_script, structure_text, or your own). Costs credits. Price it first with estimate_video_cost { script, mode, quality }. Read `started` in the result. started: true = it is rendering: call wait_for_video with the video_id until done is true. started: false = it is not rendering, and held says why: held.reason, held.credits (the price), held.balance, held.changes, held.options[] (each priced, with affordable and the exact next_call) and held.next_call. Nothing renders until you make a call: show the user the options when a choice changes their video (fewer lines, other length, other quality), then make next_call or the option they pick. We never cut or rewrite the user's lines. Reason codes: draft_requested: Saved as a draft (start_generation was false, or it was saved in the web editor). A draft never renders by itself: call generate_video with its video_id to start it. insufficient_credits: The balance does not cover this video. Nothing was created and nothing was charged. Pick an option the balance covers, or top up. price_over_limit: The price is above the max_credits you sent. Nothing was created. Confirm by sending the same call with max_credits at or above the price, or pick a cheaper option. script_over_length: The narration takes longer to read than the length allows, even read faster. Nothing was created and no line was cut. Pick all of it at a longer length, the opening word for word, or allow_faster_read: true. over_length_cap: The script is longer than this mode can make in one video. Nothing was created. Pick the opening word for word, or a mode with a longer limit. plan_mode: The account's plan does not include this mode. Nothing was created. Pick a mode the plan includes. trial_required: The account has no plan or trial yet, so it cannot make videos. Nothing was charged. Give the user held.start_trial_url and say held.say_to_user. With held.pending_video_id the video is saved and starts by itself once it can be made (on the 7-day card trial: once the free trial is active, from its 200 trial credits when they cover it, or else once the plan starts): follow it with wait_for_video, do not make the call again. Without it, make the same call again after they confirm. plan_required: The account has no active plan, so it cannot make videos. Nothing was charged. Give the user held.start_trial_url to choose a plan and say held.say_to_user. With held.pending_video_id the video is saved and starts by itself once the plan is active: follow it with wait_for_video. Without it, make the same call again after they confirm.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1208,7 +1290,7 @@
               "best",
               "fast"
             ],
-            "description": "AI video quality. \"best\" (default): our sharpest, most detailed AI video. \"fast\": faster and cheaper, a bit less detail. Only use \"fast\" when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "start_generation": {
             "type": "boolean",
@@ -1234,8 +1316,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Create from script"
-      }
+        "title": "Create from script",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Create from script"
     },
     {
       "name": "structure_text",
@@ -1269,8 +1354,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "title": "Structure text"
-      }
+        "title": "Structure text",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Structure text"
     },
     {
       "name": "fetch_article",
@@ -1289,8 +1377,11 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "title": "Fetch article"
-      }
+        "title": "Fetch article",
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "title": "Fetch article"
     },
     {
       "name": "update_video",
@@ -1316,7 +1407,28 @@
           },
           "script": {
             "type": "object",
-            "description": "The whole script (as get_video returns it, camel or snake case), for a draft."
+            "description": "The whole script (as get_video returns it, camel or snake case), for a draft.",
+            "examples": [
+              {
+                "title": "Why cats knock things off tables",
+                "hook": "Your cat isn't being rude. It's running an experiment.",
+                "scenes": [
+                  {
+                    "scene_number": 1,
+                    "narration": "Your cat isn't being rude. It's running an experiment.",
+                    "visual_description": "A tabby cat on a kitchen counter eyeing a coffee mug, close-up",
+                    "duration_seconds": 5
+                  },
+                  {
+                    "scene_number": 2,
+                    "narration": "Cats are hunters, and pushing things tests if they're alive.",
+                    "visual_description": "Slow motion: a paw nudging a pen toward the edge of a desk",
+                    "duration_seconds": 6
+                  }
+                ],
+                "total_duration_seconds": 11
+              }
+            ]
           },
           "caption_style": {
             "type": "string",
@@ -1364,8 +1476,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "title": "Update video"
-      }
+        "title": "Update video",
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Update video"
     },
     {
       "name": "generate_video",
@@ -1384,8 +1499,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Generate video"
-      }
+        "title": "Generate video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Generate video"
     },
     {
       "name": "regenerate_scene",
@@ -1470,8 +1588,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Regenerate scene"
-      }
+        "title": "Regenerate scene",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Regenerate scene"
     },
     {
       "name": "regenerate_voice",
@@ -1535,8 +1656,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Regenerate voice"
-      }
+        "title": "Regenerate voice",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Regenerate voice"
     },
     {
       "name": "export_video",
@@ -1578,8 +1702,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Export video"
-      }
+        "title": "Export video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Export video"
     },
     {
       "name": "get_captions",
@@ -1604,8 +1731,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Captions"
-      }
+        "title": "Captions",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Captions"
     },
     {
       "name": "create_share_link",
@@ -1628,8 +1759,10 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": true,
-        "title": "Share link"
-      }
+        "title": "Share link",
+        "idempotentHint": false
+      },
+      "title": "Share link"
     },
     {
       "name": "delete_video",
@@ -1648,8 +1781,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Delete video"
-      }
+        "title": "Delete video",
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Delete video"
     },
     {
       "name": "generate_ideas",
@@ -1684,8 +1820,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Ideas"
-      }
+        "title": "Ideas",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Ideas"
     },
     {
       "name": "enhance_prompt",
@@ -1704,8 +1843,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Enhance prompt"
-      }
+        "title": "Enhance prompt",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Enhance prompt"
     },
     {
       "name": "generate_character_portraits",
@@ -1753,8 +1895,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Character portraits"
-      }
+        "title": "Character portraits",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Character portraits"
     },
     {
       "name": "generate_voice_previews",
@@ -1778,8 +1923,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Voice previews"
-      }
+        "title": "Voice previews",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Voice previews"
     },
     {
       "name": "create_character",
@@ -1835,8 +1983,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "title": "Create character"
-      }
+        "title": "Create character",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Create character"
     },
     {
       "name": "generate_music",
@@ -1866,8 +2017,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Generate music"
-      }
+        "title": "Generate music",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Generate music"
     },
     {
       "name": "list_music",
@@ -1878,8 +2032,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Music"
-      }
+        "title": "Music",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Music"
     },
     {
       "name": "preview_voice",
@@ -1903,8 +2061,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Preview voice"
-      }
+        "title": "Preview voice",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Preview voice"
     },
     {
       "name": "create_webhook",
@@ -1945,8 +2106,10 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": true,
-        "title": "Create webhook"
-      }
+        "title": "Create webhook",
+        "idempotentHint": false
+      },
+      "title": "Create webhook"
     },
     {
       "name": "list_webhooks",
@@ -1957,8 +2120,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Webhooks"
-      }
+        "title": "Webhooks",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Webhooks"
     },
     {
       "name": "list_social_accounts",
@@ -1969,12 +2136,16 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Social accounts"
-      }
+        "title": "Social accounts",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Social accounts"
     },
     {
       "name": "get_connect_link",
-      "description": "Free. Get a short-lived link that connects one social account. A PERSON must open the link in a browser and approve access; you cannot complete it yourself, so give the link to the user and ask them to open it. Then call list_social_accounts to see the new account. Works for tiktok, instagram (posts as a Reel; uses Instagram login, not Facebook), youtube (9:16 posts as a Short), facebook (Pages only), linkedin, x, threads and pinterest. For x the approval page does not send the person back to MakeAIVideo: call list_social_accounts once they say they approved.Bluesky, Telegram and Discord connect with credentials in the web app only (Connections page): tell the user to connect them there. Refused when the plan's account limit is reached.",
+      "description": "Free. Get a short-lived link that connects one social account. A PERSON must open the link in a browser and approve access; you cannot complete it yourself, so give the link to the user and ask them to open it. Then call list_social_accounts to see the new account. Works for tiktok, instagram (posts as a Reel; uses Instagram login, not Facebook), youtube (9:16 posts as a Short), facebook (Pages only), linkedin, x, threads and pinterest. For x the approval page does not send the person back to MakeAIVideo: call list_social_accounts once they say they approved.Bluesky, Telegram and Discord connect with credentials in the web app only (Accounts page, /connections): tell the user to connect them there. Refused when the plan's account limit is reached.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2000,8 +2171,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "title": "Connect link"
-      }
+        "title": "Connect link",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Connect link"
     },
     {
       "name": "publish_video",
@@ -2058,8 +2232,10 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": true,
-        "title": "Publish video"
-      }
+        "title": "Publish video",
+        "idempotentHint": false
+      },
+      "title": "Publish video"
     },
     {
       "name": "get_publish_status",
@@ -2078,8 +2254,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Publish status"
-      }
+        "title": "Publish status",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Publish status"
     },
     {
       "name": "list_posts",
@@ -2103,8 +2283,386 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Posts"
-      }
+        "title": "Posts",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Posts"
+    },
+    {
+      "name": "plan_show",
+      "description": "Plan a whole show for a faceless channel from one line: its name, story, look, voice and first episodes. Use this, not make_video, when the user wants a channel, a series, regular episodes or automatic posting. Free: no video is made. Show the user the plan and the price of episode 1 (credits_per_episode), then call make_episode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "about": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 1500,
+            "description": "What the channel is about, in the user's own words.",
+            "examples": [
+              "Scary stories from old lighthouses, told by a calm voice"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "stories",
+              "saga",
+              "scenes",
+              "facts",
+              "list",
+              "quiz",
+              "motivation",
+              "satisfying",
+              "business"
+            ],
+            "description": "Optional kind of show; chosen from the words when left out. stories: Narrated stories. saga: One story that continues. scenes: Characters talking. facts: Facts explained. list: Top lists. quiz: Quizzes and riddles. motivation: Motivation and calm. satisfying: Satisfying, no voice. business: My business."
+          },
+          "from_video_id": {
+            "type": "string",
+            "description": "Optional: a finished video (vid_...) to turn into a show with the same look, voice and length."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The user's IANA time zone, for posting times.",
+            "examples": [
+              "America/New_York"
+            ]
+          }
+        },
+        "required": [
+          "about"
+        ]
+      },
+      "annotations": {
+        "title": "Plan a show",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": false
+      },
+      "title": "Plan a show"
+    },
+    {
+      "name": "list_shows",
+      "description": "The user's shows: which are live, when the next episode is due, how many episodes wait for approval, and the credits each episode costs. Free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List shows",
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "title": "List shows"
+    },
+    {
+      "name": "get_show",
+      "description": "One show: stage (planned, making, ready_to_watch, live or paused), its plan, episodes with video_id and status, and what comes next. next_step says what to do now. Free. For an episode being made, wait_for_video with its video_id waits for it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "show_id": {
+            "type": "string",
+            "description": "Show id (ser_...) from plan_show or list_shows.",
+            "examples": [
+              "ser_abc123"
+            ]
+          }
+        },
+        "required": [
+          "show_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get show",
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "title": "Get show"
+    },
+    {
+      "name": "make_episode",
+      "description": "Make an episode of a show: the first one, the next one early, or one again (episode_id) with what the show has learned since, or after it failed. Spends credits. Without max_credits it starts nothing and returns the price: tell the user, then call again with max_credits. Nothing is posted by this call unless the show is live and posts by itself.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "show_id": {
+            "type": "string",
+            "description": "Show id (ser_...) from plan_show or list_shows.",
+            "examples": [
+              "ser_abc123"
+            ]
+          },
+          "episode_id": {
+            "type": "string",
+            "description": "Optional: make this episode again.",
+            "examples": [
+              "sep_abc123"
+            ]
+          },
+          "max_credits": {
+            "type": "number",
+            "minimum": 1,
+            "description": "The most this episode may cost, once the user has agreed to the price."
+          }
+        },
+        "required": [
+          "show_id"
+        ]
+      },
+      "annotations": {
+        "title": "Make episode",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true,
+        "idempotentHint": false
+      },
+      "title": "Make episode"
+    },
+    {
+      "name": "change_show",
+      "description": "Change a show. say: anything in plain words (\"darker\", \"another voice\", \"end on a cliffhanger\"); the show remembers it from the next episode on. forget: drop one thing it remembers. add_episode: put the user's own idea in the list. seconds: the episode length, before the show is live. Send one at a time. Free; videos already made do not change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "show_id": {
+            "type": "string",
+            "description": "Show id (ser_...) from plan_show or list_shows.",
+            "examples": [
+              "ser_abc123"
+            ]
+          },
+          "say": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 600,
+            "description": "What to change, in the user's words."
+          },
+          "forget": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One line from the show's remembers list, exactly."
+          },
+          "add_episode": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200
+              },
+              "about": {
+                "type": "string",
+                "maxLength": 800
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "description": "An episode idea of the user's own."
+          },
+          "seconds": {
+            "type": "number",
+            "enum": [
+              10,
+              15,
+              30,
+              45,
+              60,
+              90
+            ],
+            "description": "Episode length."
+          }
+        },
+        "required": [
+          "show_id"
+        ]
+      },
+      "annotations": {
+        "title": "Change show",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": false
+      },
+      "title": "Change show"
+    },
+    {
+      "name": "start_show",
+      "description": "Turn a show on, so it makes its own episodes on a schedule, spending credits for each. With post_by_itself true each episode is posted publicly to the chosen accounts at its time; with false it waits for approve_episode. Best after the user has watched episode 1. Get account ids from list_social_accounts (connect one with get_connect_link). Without user_confirmed: true it starts nothing and returns what it would do: read that to the user and get a clear yes first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "show_id": {
+            "type": "string",
+            "description": "Show id (ser_...) from plan_show or list_shows.",
+            "examples": [
+              "ser_abc123"
+            ]
+          },
+          "per_week": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10,
+              14,
+              21
+            ],
+            "description": "Episodes a week, spread out for them. 7 is every day."
+          },
+          "time": {
+            "type": "string",
+            "description": "Posting time, 24-hour HH:MM in the user's time zone. Default 18:00.",
+            "examples": [
+              "18:00"
+            ]
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The user's IANA time zone.",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "seconds": {
+            "type": "number",
+            "enum": [
+              10,
+              15,
+              30,
+              45,
+              60,
+              90
+            ],
+            "description": "Optional episode length from here on."
+          },
+          "account_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Accounts to post to (acc_...). Needed when post_by_itself is true."
+          },
+          "post_by_itself": {
+            "type": "boolean",
+            "description": "true: posts without asking. false: each episode waits for a yes."
+          },
+          "user_confirmed": {
+            "type": "boolean",
+            "description": "true only after the user agreed to the schedule, the accounts and the credits."
+          }
+        },
+        "required": [
+          "show_id",
+          "per_week",
+          "post_by_itself"
+        ]
+      },
+      "annotations": {
+        "title": "Start show",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true,
+        "idempotentHint": false
+      },
+      "title": "Start show"
+    },
+    {
+      "name": "approve_episode",
+      "description": "Approve an episode that waits for the user, so it is posted publicly at its time to the show's accounts, or skip it (decision: skip). Ask the user first; they can watch it at its web_url. all: true approves every waiting episode. Free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "show_id": {
+            "type": "string",
+            "description": "Show id (ser_...) from plan_show or list_shows.",
+            "examples": [
+              "ser_abc123"
+            ]
+          },
+          "episode_id": {
+            "type": "string",
+            "description": "Episode id (sep_...) from get_show.",
+            "examples": [
+              "sep_abc123"
+            ]
+          },
+          "all": {
+            "type": "boolean",
+            "description": "true: every waiting episode. Leave episode_id out."
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "skip"
+            ],
+            "description": "Default approve."
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "Optional caption, instead of the one written for it."
+          }
+        },
+        "required": [
+          "show_id"
+        ]
+      },
+      "annotations": {
+        "title": "Approve episode",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true,
+        "idempotentHint": false
+      },
+      "title": "Approve episode"
+    },
+    {
+      "name": "pause_show",
+      "description": "Pause a show: no new episodes are made and no credits are spent until it is turned on again with paused: false. Posts already scheduled still go out (cancel_post stops one).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "show_id": {
+            "type": "string",
+            "description": "Show id (ser_...) from plan_show or list_shows.",
+            "examples": [
+              "ser_abc123"
+            ]
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Default true. false turns it on again, which spends credits on new episodes."
+          }
+        },
+        "required": [
+          "show_id"
+        ]
+      },
+      "annotations": {
+        "title": "Pause show",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "title": "Pause show"
     },
     {
       "name": "upload_image_from_url",
@@ -2129,8 +2687,10 @@
         "title": "Upload image from URL",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
-      }
+        "openWorldHint": true,
+        "idempotentHint": false
+      },
+      "title": "Upload image from URL"
     },
     {
       "name": "upload_video_from_url",
@@ -2155,12 +2715,14 @@
         "title": "Upload video from URL",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
-      }
+        "openWorldHint": true,
+        "idempotentHint": false
+      },
+      "title": "Upload video from URL"
     },
     {
       "name": "image_to_video",
-      "description": "Image to video: bring one photo to life as a 5, 10 or 15 second clip. Add narration and a face in the photo speaks it (a talking photo, with voice and lip sync); without a face the line is voiced over the clip. Paid from the credit balance. A silent 5-second Best clip is about 80 credits; with narration (a talking photo) about 100 for a short line. Free quote first: estimate_video_cost with kind \"image-to-video\" (and text = the narration). Needs image_key from upload_image_from_url. Returns video_id with started: true; then call wait_for_video with it until done is true, and give the user download_url. If there is no plan, the price is above max_credits, or the balance does not cover it, nothing is created or charged: the result has started: false and held { reason, credits, balance, options[], next_call }; show the user the options (and start_trial_url or top_up_url when given).",
+      "description": "Image to video: bring one photo to life as a 5, 10 or 15 second clip. Add narration and a face in the photo speaks it (a talking photo, with voice and lip sync); without a face the line is voiced over the clip. Paid from the credit balance. A silent 5-second Best clip is about 15 credits; with narration (a talking photo) about 48 for a short line. Free quote first: estimate_video_cost with kind \"image-to-video\" (and text = the narration). Needs image_key from upload_image_from_url. Returns video_id with started: true; then call wait_for_video with it until done is true, and give the user download_url. If there is no plan, the price is above max_credits, or the balance does not cover it, nothing is created or charged: the result has started: false and held { reason, credits, balance, options[], next_call }; show the user the options (and start_trial_url or top_up_url when given).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2192,13 +2754,17 @@
             "type": "string",
             "description": "Optional, with narration: a voice from list_voices. Default: a voice that fits the photo."
           },
+          "music_id": {
+            "type": "string",
+            "description": "Optional background music: a track_id from list_music_library, or \"none\" for a silent clip. Default: a free library track that fits the prompt (none when the prompt asks for no music)."
+          },
           "quality": {
             "type": "string",
             "enum": [
               "best",
               "fast"
             ],
-            "description": "Optional. \"best\" (default): our sharpest AI video. \"fast\": faster and cheaper, a bit less detail. Only when the user asks for it."
+            "description": "Leave this out: there is one AI video quality. \"best\" and \"fast\" are both accepted and make the same video at the same price."
           },
           "title": {
             "type": "string"
@@ -2228,8 +2794,10 @@
         "title": "Image to video",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
-      }
+        "openWorldHint": false,
+        "idempotentHint": false
+      },
+      "title": "Image to video"
     },
     {
       "name": "talking_avatar",
@@ -2282,12 +2850,14 @@
         "title": "Talking avatar",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
-      }
+        "openWorldHint": false,
+        "idempotentHint": false
+      },
+      "title": "Talking avatar"
     },
     {
       "name": "character_swap",
-      "description": "Character swap: the person in the user's 3-60 s video becomes a character (character_id from list_characters) or the person in 1-4 photos (photo_keys). Motion, camera, room, lighting and the original audio are kept. Paid from the credit balance: 20 to 32 credits per second of the clip, by the swap engine in use. Free quote first: estimate_video_cost with kind \"character-swap\" and duration_seconds. Needs source_video_key and duration_seconds from upload_video_from_url. rights_confirmed must be true, and only after the USER confirms they own the video (or have permission) and have the right to use the likeness; never set it on your own. Returns video_id with started: true; then call wait_for_video with it until done is true, and give the user download_url. If there is no plan, the price is above max_credits, or the balance does not cover it, nothing is created or charged: the result has started: false and held { reason, credits, balance, options[], next_call }; show the user the options (and start_trial_url or top_up_url when given).",
+      "description": "Character swap: the person in the user's 3-60 s video becomes a character (character_id from list_characters) or the person in 1-4 photos (photo_keys). Motion, camera, room, lighting and the original audio are kept. Paid from the credit balance: 2.5 credits per second, plus 40 per swap, rounded up to a whole credit. Free quote first: estimate_video_cost with kind \"character-swap\" and duration_seconds. Needs source_video_key and duration_seconds from upload_video_from_url. rights_confirmed must be true, and only after the USER confirms they own the video (or have permission) and have the right to use the likeness; never set it on your own. Returns video_id with started: true; then call wait_for_video with it until done is true, and give the user download_url. If there is no plan, the price is above max_credits, or the balance does not cover it, nothing is created or charged: the result has started: false and held { reason, credits, balance, options[], next_call }; show the user the options (and start_trial_url or top_up_url when given).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2355,8 +2925,10 @@
         "title": "Character swap",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
-      }
+        "openWorldHint": false,
+        "idempotentHint": false
+      },
+      "title": "Character swap"
     },
     {
       "name": "reschedule_post",
@@ -2389,8 +2961,10 @@
         "title": "Reschedule post",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
-      }
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "title": "Reschedule post"
     },
     {
       "name": "cancel_post",
@@ -2414,8 +2988,10 @@
         "title": "Cancel post",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
-      }
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "title": "Cancel post"
     },
     {
       "name": "suggest_caption",
@@ -2440,8 +3016,10 @@
         "title": "Suggest caption",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": false
-      }
+        "openWorldHint": false,
+        "idempotentHint": false
+      },
+      "title": "Suggest caption"
     },
     {
       "name": "update_character",
@@ -2484,8 +3062,10 @@
         "title": "Update character",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true
-      }
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Update character"
     },
     {
       "name": "delete_character",
@@ -2509,24 +3089,30 @@
         "title": "Delete character",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "idempotentHint": true
-      }
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Delete character"
     },
     {
       "name": "get_brand_kit",
-      "description": "Free. The workspace watermark: watermark_url (a short-lived preview of the logo, or null when none is set) and show_watermark (whether new exports carry it). The brand kit is on the Plus and Pro plans.",
+      "description": "Free. The workspace watermark: watermark_url (a short-lived preview of the logo, or null when none is set) and show_watermark (whether new exports carry it). The brand kit is on the Creator, Pro and Custom plans, and on earlier plans that included it.",
       "inputSchema": {
         "type": "object",
         "properties": {}
       },
       "annotations": {
         "title": "Brand kit",
-        "readOnlyHint": true
-      }
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Brand kit"
     },
     {
       "name": "set_watermark",
-      "description": "Free. Set the logo watermark for the workspace's new exports: image_url uploads a new logo (a public https PNG, WebP or JPEG, up to 5 MB; a PNG with transparency works best) and shows it unless show_watermark is false; show_watermark turns it on or off; remove_watermark: true deletes it. Videos already exported do not change; export_video makes a new file with it. Needs the Plus or Pro plan (refused otherwise). Returns the brand kit as get_brand_kit does.",
+      "description": "Free. Set the logo watermark for the workspace's new exports: image_url uploads a new logo (a public https PNG, WebP or JPEG, up to 5 MB; a PNG with transparency works best) and shows it unless show_watermark is false; show_watermark turns it on or off; remove_watermark: true deletes it. Videos already exported do not change; export_video makes a new file with it. Needs the Creator, Pro or Custom plan, or an earlier plan that includes the brand kit (refused otherwise). Returns the brand kit as get_brand_kit does.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2557,8 +3143,10 @@
         "title": "Set watermark",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
-      }
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "title": "Set watermark"
     },
     {
       "name": "get_workspace",
@@ -2569,8 +3157,12 @@
       },
       "annotations": {
         "title": "Workspace",
-        "readOnlyHint": true
-      }
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Workspace"
     },
     {
       "name": "update_workspace",
@@ -2620,8 +3212,10 @@
         "title": "Update workspace",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true
-      }
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Update workspace"
     },
     {
       "name": "delete_webhook",
@@ -2645,8 +3239,10 @@
         "title": "Delete webhook",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "idempotentHint": true
-      }
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Delete webhook"
     },
     {
       "name": "test_webhook",
@@ -2670,8 +3266,10 @@
         "title": "Test webhook",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
-      }
+        "openWorldHint": true,
+        "idempotentHint": false
+      },
+      "title": "Test webhook"
     },
     {
       "name": "list_webhook_deliveries",
@@ -2693,8 +3291,12 @@
       },
       "annotations": {
         "title": "Webhook deliveries",
-        "readOnlyHint": true
-      }
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Webhook deliveries"
     },
     {
       "name": "get_video",
@@ -2726,8 +3328,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Get video"
-      }
+        "title": "Get video",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Get video"
     },
     {
       "name": "edit_scene_narration",
@@ -2791,8 +3397,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Edit scene narration"
-      }
+        "title": "Edit scene narration",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Edit scene narration"
     },
     {
       "name": "edit_scene_visual",
@@ -2863,8 +3472,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
-        "title": "Edit scene visual"
-      }
+        "title": "Edit scene visual",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Edit scene visual"
     },
     {
       "name": "list_music_library",
@@ -2897,8 +3509,12 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "title": "Music library"
-      }
+        "title": "Music library",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Music library"
     },
     {
       "name": "set_music",
@@ -2946,8 +3562,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "title": "Set music"
-      }
+        "title": "Set music",
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "title": "Set music"
     },
     {
       "name": "report_video",
@@ -2995,8 +3614,11 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "title": "Report video"
-      }
+        "title": "Report video",
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "title": "Report video"
     }
   ]
 }

@@ -14,7 +14,7 @@ Overview: [MakeAIVideo MCP server](https://makeaivideo.ai/mcp) · Setup guide fo
 | --- | --- |
 | Hosted server | `https://mcp.makeaivideo.ai` (Streamable HTTP, OAuth sign-in, no key to copy) |
 | Local server | `npx -y @makeaivideo/mcp` (stdio, needs `MAKEAIVIDEO_API_KEY`) |
-| Tools | 70: create, plan, edit, deliver and post videos |
+| Tools | 78: create, plan, edit, deliver and post videos |
 | Works with | ChatGPT, Claude, Claude Code, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Grok, Perplexity, Le Chat, Zed, Cline and any MCP client |
 | Output | MP4 in 9:16, 1:1 or 16:9, with captions, in 24 languages |
 | Account | A MakeAIVideo account with credits ([pricing](https://makeaivideo.ai/pricing)) |
@@ -36,6 +36,8 @@ Ask your assistant for a video in plain words and it picks the right tool:
 
 ## Example prompts
 
+- "Plan me a faceless channel of scary stories from old lighthouses, then make the first episode."
+- "Make my show darker, then post it every day at 6 pm to TikTok and YouTube."
 - "Make a 30-second vertical explainer video about why octopuses have three hearts and give me the MP4."
 - "Give me 10 video ideas for a personal finance TikTok channel, then make the best one."
 - "Write a script for a UGC-style ad for my skincare serum. Show me the script before you make the video."
@@ -202,7 +204,20 @@ Without a key the local server still starts and lists its tools from the bundled
 | `MAKEAIVIDEO_API_KEY` | (required for tool calls) | Your `mav_` API key |
 | `MAKEAIVIDEO_MCP_URL` | `https://mcp.makeaivideo.ai` | Override the remote endpoint |
 
-## Tools (70)
+## Tools (78)
+
+### Run a faceless channel
+
+| Tool | What it does |
+| --- | --- |
+| `plan_show` | Plans a whole show from one line: name, story, look, voice and first episodes. Free |
+| `make_episode` | Makes the first or next episode, or one again. Returns the price first, and starts only with `max_credits` |
+| `get_show` | One show: its stage, episodes and what comes next |
+| `list_shows` | Every show: which are live, and when the next episode is due |
+| `change_show` | Changes it in plain words ("darker", "another voice"); the show remembers it from the next episode on |
+| `start_show` | Turns it on: how often, what time, which accounts, and whether it posts by itself. Starts only with `user_confirmed` |
+| `approve_episode` | Approves or skips an episode that waits for a yes |
+| `pause_show` | Pauses a show, or turns it on again |
 
 ### Create videos
 
@@ -329,10 +344,10 @@ A person connects each account once. `get_connect_link` returns a short-lived li
 
 The MCP server has no separate charge. It needs a MakeAIVideo account, and videos are paid from that account's credits, the same balance the web app uses.
 
-- Signing up is free and needs no card. A free account can write up to 3 scripts, see 1 storyboard and create 1 AI character, but cannot make videos. There is no free trial.
-- Making videos needs a plan, paid today; cancel any time. Plans (credits a month): Starter $14 (500), Creator $39 (1,800), Pro $79 (4,500), Custom from $149 (10,000, 25,000 or 50,000). Yearly is 10 months' price, 2 months free. Every plan has every tool, 1080p and no watermark; long videos (up to 20 minutes) and your logo on every video start at Creator.
+- New accounts start with a 7-day free trial. It needs a card, costs $0 today, and includes 200 credits: enough for a full 30-second episode. Then Starter is $19 a month unless you cancel.
+- Making videos needs the trial or a plan; cancel any time. Plans (credits a month): Starter $19 (1,600), Creator $39 (3,450), Pro $79 (5,600), Custom from $149 (11,200, 25,000 or 50,000). Yearly is 10 months' price, 2 months free. Every plan has every tool, 1080p and no watermark; long videos (up to 20 minutes) and your logo on every video start at Creator.
 - On a plan you can add extra credits any time, from $5 (30 credits per $1). They never expire. An account with no plan cannot buy credits.
-- With no plan, a create charges nothing and comes back with `no_plan: true` or `held.reason` `plan_required` (`trial_required` only on an older account that can still start a card trial). `start_trial_url` is the link to choose a plan; the field keeps its old name.
+- With no plan, a create charges nothing and comes back with `no_plan: true` or `held.reason` `trial_required` (`plan_required` when the trial was already used). `start_trial_url` is the link that starts the trial or a plan. A planned show is kept.
 - `estimate_video_cost` quotes the exact cost before anything is spent. Checking status, listing and quoting use no credits.
 - An agent cannot create an account for you. Sign up at [app.makeaivideo.ai/signup](https://app.makeaivideo.ai/signup), then connect.
 
@@ -342,7 +357,7 @@ Plans and credit costs: [makeaivideo.ai/pricing](https://makeaivideo.ai/pricing)
 
 ### Is there an MCP server for AI video generation?
 
-Yes. The MakeAIVideo MCP server at `https://mcp.makeaivideo.ai` gives any MCP client 70 tools to write scripts, create finished short-form AI videos with voiceover, scenes, captions and music, and post them to social media. It is listed in the official MCP Registry as `ai.makeaivideo/video-generator`.
+Yes. The MakeAIVideo MCP server at `https://mcp.makeaivideo.ai` gives any MCP client 78 tools to write scripts, create finished short-form AI videos with voiceover, scenes, captions and music, and post them to social media. It is listed in the official MCP Registry as `ai.makeaivideo/video-generator`.
 
 ### How do I make AI videos with ChatGPT?
 
@@ -378,7 +393,7 @@ Not for the hosted server: most apps sign you in with OAuth. You need a `mav_` A
 
 ### How much does it cost?
 
-MakeAIVideo is a paid product. Signing up is free with no card, and making videos needs a plan, from $14 a month; videos use credits from your plan. The MCP server itself has no extra charge. `estimate_video_cost` quotes each video first. See [pricing](https://makeaivideo.ai/pricing).
+MakeAIVideo is a paid product with a 7-day free trial (a card is needed, $0 today). Plans start at $19 a month, and videos use credits from your plan. The MCP server itself has no extra charge. `estimate_video_cost` quotes each video first. See [pricing](https://makeaivideo.ai/pricing).
 
 ### How long does a video take, and what formats do I get?
 

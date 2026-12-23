@@ -1,6 +1,6 @@
 # Installing the MakeAIVideo MCP server (instructions for AI agents)
 
-Goal: give the user's MCP client the MakeAIVideo tools (70 tools: create AI videos (also from a photo or the user's own video), check status, fix single scenes, download MP4s, and post finished videos to the user's connected social accounts).
+Goal: give the user's MCP client the MakeAIVideo tools (78 tools: create AI videos (also from a photo or the user's own video), check status, fix single scenes, download MP4s, and post finished videos to the user's connected social accounts).
 
 1. Ask the user for a MakeAIVideo API key. They create one at https://app.makeaivideo.ai/developers (Settings, Advanced, API keys). It starts with `mav_`. Never invent a key.
 2. Add this server to the client's MCP settings (Cline: `cline_mcp_settings.json`):

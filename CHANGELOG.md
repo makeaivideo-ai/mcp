@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 (2026-12-23)
+
+- Shows: run a faceless channel from any MCP client. New tools: `plan_show`, `make_episode`, `get_show`, `list_shows`, `change_show`, `start_show`, `approve_episode`, `pause_show`. An episode returns its price before it starts, and a show goes live only after the user has agreed.
+- The bundled `tools.json` snapshot is regenerated from the hosted server: 78 tools (was 70).
+- A video asked for in a prompt gets background music unless the prompt or `music_id: "none"` says otherwise.
+- There is one AI video quality now: `quality` can be left out.
+- README and skill: the 7-day free trial (200 credits) and today's plans, from $19.
+- server.json 1.8.0 for the MCP Registry, pointing at npm 1.3.0.
+
 ## 1.2.1 (2026-11-24)
 
 - README and skill: signing up is free with no card, plans from $14, extra credits from $5 on a plan. No code change.

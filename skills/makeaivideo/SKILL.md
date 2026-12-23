@@ -28,7 +28,7 @@ Every video you make appears in the user's MakeAIVideo library at https://app.ma
 1. **Check you're connected.** Look for MakeAIVideo tools such as `make_video`, `estimate_video_cost` and `whoami`.
    - You have them: go to step 3.
    - You don't: go to step 2.
-2. **Get the user connected** (section "Connect MakeAIVideo"). Give them the exact steps for the app you are running in, one step at a time. If they have no account, they create one during the connection (free, no card) and come straight back to you.
+2. **Get the user connected** (section "Connect MakeAIVideo"). Give them the exact steps for the app you are running in, one step at a time. If they have no account, they create one during the connection and come straight back to you.
 3. **Call `whoami` and `get_credits`.** Tell the user their balance in one line.
 4. **Quote, then make.** For a plain topic, `make_video` prices and starts in one call. For anything specific, `estimate_video_cost` first, tell the user the cost, then the matching create tool.
 5. **Wait, don't poll blindly.** Call `wait_for_video` with the `video_id` until `done` is true, then give the user the `download_url`.
@@ -85,13 +85,23 @@ Easiest on a computer with coding agents: `npx add-mcp https://mcp.makeaivideo.a
 Don't send them away to sign up first. Connect, and the sign-in window does the rest:
 
 1. The sign-in window offers **sign up** (Google or email).
-2. Signing up is free and needs no card. A free account can write up to 3 scripts, see 1 storyboard and create 1 AI character, but cannot make videos.
-3. To make videos they pick a plan, paid today; they can cancel any time. There is no free trial. Plans (credits a month): Starter $14 (500), Creator $39 (1,800), Pro $79 (4,500), Custom from $149 (10,000, 25,000 or 50,000). Yearly is 10 months' price, 2 months free. Every plan has every tool, 1080p and no watermark; long videos (up to 20 minutes) and your logo on every video start at Creator.
+2. New accounts start with a 7-day free trial: a card is needed, $0 today, and it includes 200 credits, enough for a full 30-second episode.
+3. After the trial, Starter is $19 a month unless they cancel; they can cancel any time. Plans (credits a month): Starter $19 (1,600), Creator $39 (3,450), Pro $79 (5,600), Custom from $149 (11,200, 25,000 or 50,000). Yearly is 10 months' price, 2 months free. Every plan has every tool, 1080p and no watermark; long videos (up to 20 minutes) and your logo on every video start at Creator.
 4. They approve access and are sent straight back to you.
 
 If they prefer to start on the website: https://app.makeaivideo.ai/signup. Plans and current prices, always up to date: https://makeaivideo.ai/pricing.json (human page: https://makeaivideo.ai/pricing). Don't oversell a bigger plan; plan credits reset monthly, and on a paid plan extra credits can be added any time from $5 and never expire.
 
-**Connected but no plan yet?** A create call comes back with `no_plan: true` or `held.reason` of `plan_required` (or `trial_required`, only on an older account that can still start a card trial), and nothing is charged. Give the user `start_trial_url` (the link to choose a plan; the field keeps its old name) and `say_to_user`. If the result has `pending_video_id`, the video is saved and starts by itself once the plan is active: don't make the call again, follow it with `wait_for_video`. Don't suggest a top-up to someone without a plan.
+**Connected but no plan yet?** A create call comes back with `no_plan: true` or `held.reason` of `trial_required` (or `plan_required` when the trial was already used), and nothing is charged. Give the user `start_trial_url` (the link that starts the trial or a plan) and `say_to_user`. If the result has `pending_video_id`, the video is saved and starts by itself once the plan is active: don't make the call again, follow it with `wait_for_video`. Don't suggest a top-up to someone without a plan.
+
+## Run a faceless channel
+
+When the user wants a channel, a series, regular episodes or automatic posting, use a show, not `make_video`:
+
+1. `plan_show` with one line about the channel. It is free. Show them the plan.
+2. `make_episode` returns the price. Once they agree, call it again with `max_credits`, then `wait_for_video`.
+3. Give them the episode's `web_url` to watch. `change_show` takes what they say ("darker", "another voice"), and the show remembers it.
+4. `start_show` turns it on: how often, what time, which accounts, and whether it posts by itself. Read back what it will do, and send `user_confirmed: true` only after a clear yes, because it spends credits and posts publicly.
+5. Later: `get_show`, `approve_episode`, `pause_show`. Every result has a `next_step`.
 
 ## Defaults (use these unless the user says otherwise)
 
@@ -156,6 +166,8 @@ A create result that is refused for credits carries the shortfall. `get_top_up_l
 **Edit:** `update_video`, `generate_video` (starts a draft; a draft never starts by itself), `edit_scene_narration`, `edit_scene_visual`, `regenerate_scene`, `regenerate_voice`, `set_music`, `upload_image_from_url`, `upload_video_from_url`, `report_video`, `cancel_video` (stops a render and releases its credits), `delete_video`
 
 **Characters, voices, music:** `list_characters`, `create_character`, `generate_character_portraits`, `generate_voice_previews`, `list_voices`, `preview_voice`, `generate_music`, `list_music`, `list_music_library`, `update_character`, `delete_character`, `list_templates`
+
+**Shows (faceless channels):** `plan_show`, `make_episode`, `get_show`, `list_shows`, `change_show`, `start_show`, `approve_episode`, `pause_show`
 
 **Post:** `list_social_accounts`, `get_connect_link`, `suggest_caption`, `publish_video`, `get_publish_status`, `list_posts`, `reschedule_post`, `cancel_post`
 
