@@ -344,7 +344,7 @@ A person connects each account once. `get_connect_link` returns a short-lived li
 
 The MCP server has no separate charge. It needs a MakeAIVideo account, and videos are paid from that account's credits, the same balance the web app uses.
 
-- New accounts start with a 7-day free trial. It needs a card, costs $0 today, and includes 200 credits: enough for a full 30-second episode. Then Starter is $19 a month unless you cancel.
+- New accounts start with a 7-day free trial. It needs a card, costs $0 today, and includes 200 credits: enough for a full 30-second episode. The trial is on the plan you pick (Starter, Creator or Pro); that plan starts after it, from $19 a month, unless you cancel.
 - Making videos needs the trial or a plan; cancel any time. Plans (credits a month): Starter $19 (1,600), Creator $39 (3,450), Pro $79 (5,600), Custom from $149 (11,200, 25,000 or 50,000). Yearly is 10 months' price, 2 months free. Every plan has every tool, 1080p and no watermark; long videos (up to 20 minutes) and your logo on every video start at Creator.
 - On a plan you can add extra credits any time, from $5 (30 credits per $1). They never expire. An account with no plan cannot buy credits.
 - With no plan, a create charges nothing and comes back with `no_plan: true` or `held.reason` `trial_required` (`plan_required` when the trial was already used). `start_trial_url` is the link that starts the trial or a plan. A planned show is kept.

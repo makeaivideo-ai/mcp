@@ -86,7 +86,7 @@ Don't send them away to sign up first. Connect, and the sign-in window does the 
 
 1. The sign-in window offers **sign up** (Google or email).
 2. New accounts start with a 7-day free trial: a card is needed, $0 today, and it includes 200 credits, enough for a full 30-second episode.
-3. After the trial, Starter is $19 a month unless they cancel; they can cancel any time. Plans (credits a month): Starter $19 (1,600), Creator $39 (3,450), Pro $79 (5,600), Custom from $149 (11,200, 25,000 or 50,000). Yearly is 10 months' price, 2 months free. Every plan has every tool, 1080p and no watermark; long videos (up to 20 minutes) and your logo on every video start at Creator.
+3. The trial is on the plan they pick: Starter, Creator or Pro. After it, that plan starts (Starter is $19 a month) unless they cancel; they can cancel any time. Plans (credits a month): Starter $19 (1,600), Creator $39 (3,450), Pro $79 (5,600), Custom from $149 (11,200, 25,000 or 50,000). Yearly is 10 months' price, 2 months free. Every plan has every tool, 1080p and no watermark; long videos (up to 20 minutes) and your logo on every video start at Creator.
 4. They approve access and are sent straight back to you.
 
 If they prefer to start on the website: https://app.makeaivideo.ai/signup. Plans and current prices, always up to date: https://makeaivideo.ai/pricing.json (human page: https://makeaivideo.ai/pricing). Don't oversell a bigger plan; plan credits reset monthly, and on a paid plan extra credits can be added any time from $5 and never expire.
