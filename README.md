@@ -1,6 +1,8 @@
 # MakeAIVideo MCP Server: AI video generation for ChatGPT, Claude, Cursor and any AI agent
 
 [![npm](https://img.shields.io/npm/v/@makeaivideo/mcp.svg)](https://www.npmjs.com/package/@makeaivideo/mcp) [![license](https://img.shields.io/npm/l/@makeaivideo/mcp.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.makeaivideo%2Fvideo--generator-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=ai.makeaivideo)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-makeaivideo-ai-mcp-6a7ce40c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-makeaivideo-ai-mcp-6a7ce40c)
+
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=makeaivideo&config=eyJ1cmwiOiJodHRwczovL21jcC5tYWtlYWl2aWRlby5haSJ9) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MakeAIVideo-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=makeaivideo&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.makeaivideo.ai%22%7D)
 
